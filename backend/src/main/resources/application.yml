@@ -1,0 +1,121 @@
+spring:
+  application:
+    name: erp-loja
+  profiles:
+    default: dev
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/erp}
+    username: ${SPRING_DATASOURCE_USERNAME:erp_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:erp_app_local}
+    hikari:
+      # Plano gratuito do Supabase: poucas conexoes. Manter o pool pequeno.
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: 1
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 1500000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: erp
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+  flyway:
+    schemas: erp
+    default-schema: erp
+    create-schemas: true
+  jackson:
+    time-zone: America/Sao_Paulo
+  servlet:
+    multipart:
+      enabled: false
+  mvc:
+    problemdetails:
+      enabled: false
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat:
+    max-http-form-post-size: 64KB
+    max-swallow-size: 256KB
+    connection-timeout: 20s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    enabled: ${APP_OPENAPI_ENABLED:true}
+  swagger-ui:
+    enabled: ${APP_OPENAPI_ENABLED:true}
+    path: /swagger-ui.html
+
+app:
+  timezone: America/Sao_Paulo
+  security:
+    jwt-secret: ${JWT_SECRET:}
+    token-ttl: ${APP_TOKEN_TTL:8h}
+    cookie-secure: ${APP_COOKIE_SECURE:true}
+    login-max-attempts: 5
+    login-lock-duration: 15m
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:}
+  sales:
+    # Desconto maximo (percentual do subtotal) permitido ao perfil VENDEDOR.
+    seller-max-discount-percent: ${APP_SELLER_MAX_DISCOUNT_PERCENT:10}
+    max-installments: 24
+  bootstrap:
+    # Cria o primeiro ADMIN somente se a tabela de usuarios estiver vazia.
+    admin-email: ${APP_BOOTSTRAP_ADMIN_EMAIL:}
+    admin-password: ${APP_BOOTSTRAP_ADMIN_PASSWORD:}
+    admin-name: ${APP_BOOTSTRAP_ADMIN_NAME:Administrador}
+  request:
+    max-body-bytes: 262144
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+app:
+  security:
+    cookie-secure: false
+    jwt-secret: ${JWT_SECRET:dev-only-secret-dev-only-secret-dev-only-secret-0123456789}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+springdoc:
+  api-docs:
+    enabled: ${APP_OPENAPI_ENABLED:false}
+  swagger-ui:
+    enabled: ${APP_OPENAPI_ENABLED:false}
+logging:
+  structured:
+    format:
+      console: ecs

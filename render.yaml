@@ -1,0 +1,33 @@
+# Blueprint do Render (https://render.com/docs/blueprint-spec).
+# Valores com "sync: false" sao pedidos no painel ao criar o Blueprint e NUNCA ficam no repositorio.
+services:
+  - type: web
+    name: erp-loja-api
+    runtime: docker
+    plan: free
+    # Sem regiao no Brasil no Render; escolha a mais proxima da regiao do seu projeto Supabase.
+    region: virginia
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    branch: main
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_CORS_ALLOWED_ORIGINS
+        value: ""
+      - key: APP_BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: APP_BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: DB_POOL_MAX
+        value: "5"

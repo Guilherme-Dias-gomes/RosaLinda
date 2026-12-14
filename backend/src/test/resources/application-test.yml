@@ -1,0 +1,11 @@
+app:
+  security:
+    jwt-secret: test-only-secret-test-only-secret-test-only-secret-0123
+    cookie-secure: false
+  bootstrap:
+    admin-email: admin@test.local
+    admin-password: Admin-Test-12345
+    admin-name: Admin Teste
+logging:
+  level:
+    root: WARN

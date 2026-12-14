@@ -1,0 +1,22 @@
+# Ambiente LOCAL de desenvolvimento. Nao usar estas credenciais fora da sua maquina.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: erp-loja-db
+    environment:
+      POSTGRES_DB: erp
+      POSTGRES_USER: erp_app
+      POSTGRES_PASSWORD: ${LOCAL_DB_PASSWORD:-erp_app_local}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - erp-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_app -d erp"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  erp-db-data:

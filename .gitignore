@@ -1,0 +1,29 @@
+# Segredos e configuracao local - NUNCA versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application-local.yml
+application-local.properties
+
+# Build
+backend/target/
+frontend/dist/
+frontend/.angular/
+node_modules/
+
+# IDE / SO
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs e backups
+*.log
+backups/
+*.dump
+*.sql.gz
+frontend/.vscode/
