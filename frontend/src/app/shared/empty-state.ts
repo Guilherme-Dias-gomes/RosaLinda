@@ -6,17 +6,19 @@ import { MatIconModule } from '@angular/material/icon';
   imports: [MatIconModule],
   template: `
     <div class="empty">
-      <mat-icon>{{ icon() }}</mat-icon>
+      <span class="bubble" aria-hidden="true"><mat-icon>{{ icon() }}</mat-icon></span>
       <p class="title">{{ title() }}</p>
       @if (hint()) { <p class="hint">{{ hint() }}</p> }
       <ng-content />
     </div>
   `,
   styles: `
-    .empty { text-align: center; padding: 40px 16px; color: var(--muted); }
-    .empty mat-icon { font-size: 40px; width: 40px; height: 40px; opacity: .6; }
-    .title { font-weight: 500; color: var(--text); margin: 8px 0 4px; }
-    .hint { margin: 0 0 12px; }
+    .empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 16px; color: var(--muted); }
+    .bubble { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
+              background: radial-gradient(circle at 30% 30%, #fdeef3, var(--blush)); color: var(--brand); }
+    .bubble mat-icon { font-size: 34px; width: 34px; height: 34px; }
+    .title { font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--brand); margin: 14px 0 4px; }
+    .hint { margin: 0 0 14px; max-width: 360px; }
   `,
 })
 export class EmptyState {

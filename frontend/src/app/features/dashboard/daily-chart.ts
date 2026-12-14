@@ -5,8 +5,8 @@ export interface DailyPoint { date: string; revenue: number; received: number }
 
 /**
  * Barras agrupadas por dia: faturamento x recebimentos (mesma unidade, um unico eixo).
- * Paleta validada (azul #257de0 / laranja #f47230); o laranja tem contraste < 3:1,
- * por isso ha legenda, tooltip por barra e visao em tabela.
+ * Paleta da marca validada (terracota #A0522D / rosa #D9709A): contraste >= 3:1, daltonismo e croma OK;
+ * alem disso ha legenda, tooltip por barra e visao em tabela.
  */
 @Component({
   selector: 'app-daily-chart',
@@ -65,17 +65,17 @@ export interface DailyPoint { date: string; revenue: number; received: number }
     .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text); }
     .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
-    .sw.rev { background: #257de0; } .sw.rec { background: #f47230; }
-    .link { background: none; border: none; color: var(--info); cursor: pointer; font: inherit; font-size: 13px; }
+    .sw.rev { background: #a0522d; } .sw.rec { background: #d9709a; }
+    .link { background: none; border: none; color: var(--rose-deep); font-weight: 600; cursor: pointer; font: inherit; font-size: 13px; }
     .chart { position: relative; height: 220px; padding-left: 64px; }
     svg { width: 100%; height: 200px; display: block; overflow: visible; }
-    .grid { stroke: #e8ebf0; stroke-width: 1; vector-effect: non-scaling-stroke; }
-    .rev-bar { fill: #257de0; } .rec-bar { fill: #f47230; }
+    .grid { stroke: #f3e4ea; stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .rev-bar { fill: #a0522d; } .rec-bar { fill: #d9709a; }
     .ticks span { position: absolute; left: 0; width: 58px; text-align: right; font-size: 11px; color: var(--muted); transform: translateY(-50%); }
     .xlabels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
     .tip { position: absolute; top: 8px; transform: translateX(-50%); background: #fff; border: 1px solid var(--border);
            border-radius: 8px; padding: 6px 10px; font-size: 12px; pointer-events: none; white-space: nowrap;
-           box-shadow: 0 4px 12px rgba(0,0,0,.12); margin-left: 32px; }
+           box-shadow: 0 4px 12px rgba(115,61,38,.14); margin-left: 32px; }
     .tbl { max-height: 240px; overflow: auto; }
     .tbl table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .tbl th { text-align: left; color: var(--muted); font-weight: 500; } .tbl td, .tbl th { padding: 4px 6px; border-bottom: 1px solid var(--border); }

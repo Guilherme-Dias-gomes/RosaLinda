@@ -109,7 +109,7 @@ import { PaymentDialog } from '../receivables/payment-dialog';
     h3 { font-size: 14px; font-weight: 500; margin: 16px 0 6px; }
     .pay { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .pay.reversed strong { text-decoration: line-through; color: var(--muted); }
-    .cancelled { background: var(--danger-bg); border-color: #f3c3be; }
+    .cancelled { background: var(--danger-bg); border-color: #f5c6d0; }
   `,
 })
 export class SaleDetailPage {

@@ -80,7 +80,7 @@ import { downloadBlob, periodRange } from '../../shared/util';
     }
   `,
   styles: `
-    .defs { font-size: 13px; background: var(--info-bg); border-color: #c9dcf3; }
+    .defs { font-size: 13px; background: var(--info-bg); border-color: #efd3df; }
     .scroll { overflow-x: auto; }
     table.rep { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.rep th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }

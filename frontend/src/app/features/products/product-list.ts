@@ -71,7 +71,7 @@ import { ProductFormDialog } from './product-form';
         <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef></th>
           <td mat-cell *matCellDef="let p" class="num">
             @if (auth.isAdmin()) {
-              <button mat-button (click)="stockDialog(p)">Estoque</button>
+              <button mat-button (click)="stockDialog(p)"><mat-icon>add_box</mat-icon> Estoque</button>
               <button mat-icon-button (click)="edit(p)" aria-label="Editar"><mat-icon>edit</mat-icon></button>
             }
           </td></ng-container>

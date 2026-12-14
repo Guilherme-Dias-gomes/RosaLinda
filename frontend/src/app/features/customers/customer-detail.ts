@@ -49,24 +49,28 @@ import { CustomerFormDialog } from './customer-form';
       @if (statement(); as st) {
         <div class="kpis">
           <div class="kpi" [class.danger]="st.summary.balance > 0" [class.ok]="st.summary.balance === 0">
-            <div class="label"><mat-icon>account_balance_wallet</mat-icon> Saldo devedor atual</div>
+            <div class="ico"><mat-icon>account_balance_wallet</mat-icon></div>
+            <div class="body"><div class="label">Saldo devedor atual</div>
             <div class="value">{{ st.summary.balance | currency }}</div>
-            <div class="note">{{ st.summary.openInstallments }} parcela(s) em aberto</div>
+            <div class="note">{{ st.summary.openInstallments }} parcela(s) em aberto</div></div>
           </div>
           <div class="kpi" [class.danger]="st.summary.overdueAmount > 0">
-            <div class="label"><mat-icon>event_busy</mat-icon> Vencido</div>
+            <div class="ico"><mat-icon>event_busy</mat-icon></div>
+            <div class="body"><div class="label">Vencido</div>
             <div class="value">{{ st.summary.overdueAmount | currency }}</div>
-            <div class="note">{{ st.summary.overdueInstallments }} parcela(s) vencida(s)</div>
+            <div class="note">{{ st.summary.overdueInstallments }} parcela(s) vencida(s)</div></div>
           </div>
           <div class="kpi">
-            <div class="label"><mat-icon>shopping_bag</mat-icon> Total comprado</div>
+            <div class="ico"><mat-icon>shopping_bag</mat-icon></div>
+            <div class="body"><div class="label">Total comprado</div>
             <div class="value">{{ st.summary.totalPurchased | currency }}</div>
-            <div class="note">Última compra: {{ (st.summary.lastPurchaseAt | date: 'dd/MM/yyyy') ?? '—' }}</div>
+            <div class="note">Última compra: {{ (st.summary.lastPurchaseAt | date: 'dd/MM/yyyy') ?? '—' }}</div></div>
           </div>
           <div class="kpi">
-            <div class="label"><mat-icon>savings</mat-icon> Total pago</div>
+            <div class="ico"><mat-icon>savings</mat-icon></div>
+            <div class="body"><div class="label">Total pago</div>
             <div class="value">{{ st.summary.totalPaid | currency }}</div>
-            <div class="note">Último pagamento: {{ (st.summary.lastPaymentAt | date: 'dd/MM/yyyy') ?? '—' }}</div>
+            <div class="note">Último pagamento: {{ (st.summary.lastPaymentAt | date: 'dd/MM/yyyy') ?? '—' }}</div></div>
           </div>
         </div>
 
