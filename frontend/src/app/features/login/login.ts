@@ -20,11 +20,6 @@ import { errorMessage } from '../../core/error.interceptor';
       <aside class="hero" aria-hidden="true">
         <img src="logo.png" alt="" class="logo" width="320" height="238" />
         <p class="tagline">Moda, perfumaria e cosméticos<br />com a gestão na palma da mão.</p>
-        <ul class="perks">
-          <li><mat-icon>bolt</mat-icon> Vendas rápidas, à vista ou fiado</li>
-          <li><mat-icon>account_balance_wallet</mat-icon> Saldo de cada cliente na hora</li>
-          <li><mat-icon>inventory_2</mat-icon> Estoque sempre em dia</li>
-        </ul>
       </aside>
       <main class="side">
         <form class="card" [formGroup]="form" (ngSubmit)="submit()">
@@ -72,10 +67,6 @@ import { errorMessage } from '../../core/error.interceptor';
     .hero::after { content: ''; position: absolute; inset: 24px; border: 1px solid rgba(255,255,255,.55); border-radius: 28px; pointer-events: none; }
     .logo { width: min(340px, 70%); height: auto; filter: drop-shadow(0 8px 24px rgba(115,61,38,.12)); animation: rise .5s ease-out both; }
     .tagline { margin: 0; font-family: var(--font-display); font-size: 26px; font-weight: 500; text-align: center; line-height: 1.25; color: var(--brand); }
-    .perks { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
-    .perks li { display: flex; align-items: center; gap: 10px; font-weight: 500; color: var(--brand-dark);
-                background: rgba(255,255,255,.55); padding: 8px 16px 8px 10px; border-radius: 999px; }
-    .perks mat-icon { color: var(--brand); font-size: 20px; width: 20px; height: 20px; }
 
     .side { display: grid; place-items: center; padding: 24px; }
     .card { position: relative; background: var(--surface); padding: 36px 32px 24px; border-radius: 24px; width: 100%; max-width: 400px;

@@ -40,9 +40,16 @@ As tabelas são criadas pelo **Flyway** na primeira inicialização do backend (
 
 ## 2. Connection string (pooler em modo sessão)
 
-1. Clique em **Connect** (topo do painel) e escolha **Session pooler**.
-2. Anote host, porta (5432) e região (ex.: `aws-0-sa-east-1.pooler.supabase.com`).
-3. Monte as variáveis do backend:
+1. Clique em **Connect** (topo do painel). Na janela "Connect to your project", escolha a aba
+   **Direct — Connection string**. Ignore as abas **Framework**, **Server**, **ORM** e **MCP**: elas
+   são para apps que usam a biblioteca do Supabase ou a API REST, e este sistema acessa o banco
+   só pelo backend Java via JDBC.
+2. Na aba Direct, escolha o método **Session pooler** (não "Direct connection" nem "Transaction
+   pooler"). Se houver opção de tipo, **URI** ou **JDBC** servem: só precisamos do host.
+3. Anote host, porta (5432) e região (ex.: `aws-0-sa-east-1.pooler.supabase.com`). O usuário
+   mostrado (`postgres.<ref>`) deve ser trocado por `erp_app.<ref>`, e a senha é a do passo 1,
+   nunca a do `postgres`.
+4. Monte as variáveis do backend:
 
 ```
 SPRING_DATASOURCE_URL=jdbc:postgresql://aws-0-<REGIAO>.pooler.supabase.com:5432/postgres?sslmode=require
