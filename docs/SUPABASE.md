@@ -18,8 +18,19 @@ A chave secreta compartilhada durante a definição do projeto deve ser consider
 No **SQL Editor** do Supabase, execute o script abaixo **trocando a senha**. Gere uma senha forte em um gerenciador de senhas e **não a cole no chat nem em arquivos do repositório**.
 
 ```sql
--- Papel usado exclusivamente pelo backend do ERP.
-CREATE ROLE erp_app WITH LOGIN PASSWORD 'TROQUE_POR_SENHA_FORTE' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
+-- Papel usado exclusivamente pelo backend do ERP (cria ou, se ja existir, troca a senha).
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'erp_app') THEN
+    CREATE ROLE erp_app WITH LOGIN PASSWORD 'TROQUE_POR_SENHA_FORTE' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
+  ELSE
+    ALTER ROLE erp_app WITH LOGIN PASSWORD 'TROQUE_POR_SENHA_FORTE';
+  END IF;
+END $$;
+
+-- No Supabase o usuario "postgres" nao e superusuario: ele precisa ser membro do papel
+-- para criar um schema em nome dele (sem isso o script inteiro falha e nada e criado).
+GRANT erp_app TO postgres;
 
 -- Schema proprio, fora do "public" (que e exposto pela Data API).
 CREATE SCHEMA IF NOT EXISTS erp AUTHORIZATION erp_app;
@@ -29,6 +40,9 @@ GRANT CONNECT ON DATABASE postgres TO erp_app;
 REVOKE ALL ON SCHEMA erp FROM PUBLIC;
 ALTER ROLE erp_app SET search_path = erp;
 ALTER ROLE erp_app SET statement_timeout = '30s';
+
+-- Conferencia: deve mostrar erp_app | true
+SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'erp_app';
 ```
 
 O que o papel `erp_app` **não** pode fazer: ler `auth.users`, `storage` ou outros schemas do Supabase; criar bancos ou papéis; ignorar RLS em tabelas de outros donos.
