@@ -36,7 +36,7 @@ Deploy automático: push na `main` = produção. Branches e pull requests recebe
 
 ### Por que proxy em vez de chamar o Render direto?
 - O navegador vê uma única origem (`*.vercel.app`): o cookie de sessão `SameSite=Strict` funciona e não depende de cookies de terceiros, que Safari e Chrome bloqueiam.
-- O CORS pode ficar fechado.
+- O CORS fica restrito a uma única origem. Atenção: a Vercel repassa o cabeçalho `Origin` do navegador ao Render, então `APP_CORS_ALLOWED_ORIGINS` precisa conter a URL do frontend (ex.: `https://rosa-linda-rosy.vercel.app`). Sem isso, o login (POST) retorna 403 "Invalid CORS request".
 - Trocar de hospedagem do backend exige mudar uma única linha.
 
 > A URL do backend fica em `vercel.json` (ela não é segredo). Se preferir defini-la por variável de ambiente, use uma Edge Function como proxy; não é necessário no MVP.

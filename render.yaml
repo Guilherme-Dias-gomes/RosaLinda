@@ -23,8 +23,9 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      # A Vercel repassa o cabecalho Origin no proxy /api; ele precisa estar liberado aqui.
       - key: APP_CORS_ALLOWED_ORIGINS
-        value: ""
+        value: "https://rosa-linda-rosy.vercel.app"
       - key: APP_BOOTSTRAP_ADMIN_EMAIL
         sync: false
       - key: APP_BOOTSTRAP_ADMIN_PASSWORD
